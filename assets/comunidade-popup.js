@@ -70,7 +70,6 @@
         <div class="hub-options">
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyY5uT-RLdvHpEahnG4NZ307dGou02DyFkAbjCyr5ijrSovA/viewform">Quero colaborar<small>Contribuir com projetos, pesquisas, estudos e eventos.</small></a>
           <a href="mailto:adm@abrev.org?subject=Interesse%20em%20ser%20associado%20efetivo">Quero me associar<small>Falar com a ABREV sobre associação efetiva.</small></a>
-          <a href="mailto:adm@abrev.org?subject=Interesse%20no%20Conselho%20Consultivo">Conselho Consultivo<small>Manifestar interesse em contribuir como conselheiro.</small></a>
         </div><p class="hub-note">Os caminhos seguem os canais atuais da <a href="/colabore.html">página Colabore</a>.</p>
       </section>
       <section class="hub-panel" data-panel="atendimento" aria-labelledby="hub-chat-title" hidden>
