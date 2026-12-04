@@ -6,7 +6,14 @@
   <link rel="self" type="application/atom+xml" href="https://abrev.org/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://abrev.org/blog/"/>
   <author><name>ABREV — Associação Brasileira de Reversa do Varejo</name><uri>https://abrev.org/</uri></author>
-  <updated>2026-12-04T19:40:17-03:00</updated>
+  <updated>2026-12-04T19:41:55-03:00</updated>
+  <entry>
+    <id>https://abrev.org/blog/logistica-reversa-de-medicamentos.html</id>
+    <title type="text">Logística reversa de medicamentos: o que farmácias e drogarias precisam fazer</title>
+    <link rel="alternate" type="text/html" href="https://abrev.org/blog/logistica-reversa-de-medicamentos.html"/>
+    <updated>2026-12-04T19:41:55-03:00</updated>
+    <summary type="text">Quem instala e paga o coletor, quais municípios estão no cronograma, o que o consumidor deve fazer e onde o sistema de medicamentos chegou.</summary>
+  </entry>
   <entry>
     <id>https://abrev.org/blog/politica-de-trocas-e-devolucoes-modelo.html</id>
     <title type="text">Política de trocas e devoluções: o que escrever e um modelo pronto</title>
@@ -76,13 +83,6 @@
     <link rel="alternate" type="text/html" href="https://abrev.org/blog/logistica-reversa-de-embalagens.html"/>
     <updated>2026-11-19T19:54:25-03:00</updated>
     <summary type="text">Embalagem não entrou automática no artigo 33 da PNRS. O que vale hoje para papel, vidro e plástico, as metas do decreto de 2025 e quem reporta.</summary>
-  </entry>
-  <entry>
-    <id>https://abrev.org/blog/logistica-reversa-de-medicamentos.html</id>
-    <title type="text">Logística reversa de medicamentos: o que farmácias e drogarias precisam fazer</title>
-    <link rel="alternate" type="text/html" href="https://abrev.org/blog/logistica-reversa-de-medicamentos.html"/>
-    <updated>2026-11-19T19:54:25-03:00</updated>
-    <summary type="text">Quem instala e paga o coletor, quais municípios estão no cronograma, o que o consumidor deve fazer e onde o sistema de medicamentos chegou.</summary>
   </entry>
   <entry>
     <id>https://abrev.org/blog/logistica-reversa-na-era-do-comercio-agentico.html</id>
