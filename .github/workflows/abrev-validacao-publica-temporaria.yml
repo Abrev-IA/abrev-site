@@ -1,0 +1,30 @@
+name: Diagnóstico público ABREV
+on:
+  push:
+    paths:
+      - '.github/workflows/abrev-validacao-publica-temporaria.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare public HTML
+        run: |
+          python - <<'PY'
+          import urllib.request, pathlib, hashlib, time, difflib
+          for name in ['politica-de-trocas-e-devolucoes-modelo','logistica-reversa-de-medicamentos','logistica-reversa-na-era-do-comercio-agentico']:
+              path = 'blog/'+name+'.html'
+              local = pathlib.Path(path).read_text()
+              for suffix in ['', '?abrev_verify='+str(int(time.time()))]:
+                  req = urllib.request.Request('https://abrev.org/'+path+suffix,headers={'Cache-Control':'no-cache','User-Agent':'ABREV-publication-verifier'})
+                  with urllib.request.urlopen(req,timeout=30) as res:
+                      remote = res.read().decode('utf-8')
+                      print(name, suffix, res.status, res.url, {k:res.headers.get(k) for k in ['Server','Age','X-Cache','ETag','Last-Modified']})
+                  print('EXACT_MATCH', local==remote, 'local_sha256',hashlib.sha256(local.encode()).hexdigest(),'public_sha256',hashlib.sha256(remote.encode()).hexdigest())
+                  for marker in ['cinco dias úteis','495%','171%','tamanho inadequado (32%)','média ponderada']:
+                      print(marker, 'source',marker in local,'public',marker in remote)
+                  if local!=remote:
+                      print('similarity',difflib.SequenceMatcher(None,local.splitlines(),remote.splitlines(),autojunk=False).ratio())
+          PY
