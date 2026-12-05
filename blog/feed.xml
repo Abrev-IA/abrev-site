@@ -6,7 +6,21 @@
   <link rel="self" type="application/atom+xml" href="https://abrev.org/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://abrev.org/blog/"/>
   <author><name>ABREV — Associação Brasileira de Reversa do Varejo</name><uri>https://abrev.org/</uri></author>
-  <updated>2026-12-04T19:43:11-03:00</updated>
+  <updated>2026-12-04T21:04:58-03:00</updated>
+  <entry>
+    <id>https://abrev.org/blog/logistica-reversa-de-embalagens.html</id>
+    <title type="text">Logística reversa de embalagens: o que vale hoje, por material</title>
+    <link rel="alternate" type="text/html" href="https://abrev.org/blog/logistica-reversa-de-embalagens.html"/>
+    <updated>2026-12-04T21:04:58-03:00</updated>
+    <summary type="text">Embalagem não entrou automática no artigo 33 da PNRS. O que vale hoje para papel, vidro e plástico, as metas do decreto de 2025 e quem reporta.</summary>
+  </entry>
+  <entry>
+    <id>https://abrev.org/blog/da-devolucao-ao-encantamento.html</id>
+    <title type="text">Da devolução ao encantamento</title>
+    <link rel="alternate" type="text/html" href="https://abrev.org/blog/da-devolucao-ao-encantamento.html"/>
+    <updated>2026-12-04T21:04:30-03:00</updated>
+    <summary type="text">A Genius Returns compara cinco jornadas de devolução. A recompra em 120 dias variou de 9% a 42% entre os grupos.</summary>
+  </entry>
   <entry>
     <id>https://abrev.org/blog/logistica-reversa-na-era-do-comercio-agentico.html</id>
     <title type="text">Logística reversa na era do comércio agêntico</title>
@@ -64,13 +78,6 @@
     <summary type="text">Entenda a logística reversa no varejo e no e-commerce: trocas, devoluções, pós-consumo, etapas da operação e indicadores de recuperação de valor.</summary>
   </entry>
   <entry>
-    <id>https://abrev.org/blog/da-devolucao-ao-encantamento.html</id>
-    <title type="text">Da devolução ao encantamento</title>
-    <link rel="alternate" type="text/html" href="https://abrev.org/blog/da-devolucao-ao-encantamento.html"/>
-    <updated>2026-11-19T19:54:25-03:00</updated>
-    <summary type="text">A logística reversa deixou de ser custo operacional para virar alavanca de fidelização. Dados mostram como devoluções de baixo esforço elevam a recompra de 9% para 42%.</summary>
-  </entry>
-  <entry>
     <id>https://abrev.org/blog/direito-de-arrependimento-no-ecommerce.html</id>
     <title type="text">Direito de arrependimento no e-commerce: o que a lei exige do varejo</title>
     <link rel="alternate" type="text/html" href="https://abrev.org/blog/direito-de-arrependimento-no-ecommerce.html"/>
@@ -83,13 +90,6 @@
     <link rel="alternate" type="text/html" href="https://abrev.org/blog/logistica-reversa-de-eletroeletronicos.html"/>
     <updated>2026-11-19T19:54:25-03:00</updated>
     <summary type="text">O que o Decreto 10.240/2020 exige de fabricantes, distribuidores e lojas, as metas do Anexo II e por que 2026 roda com as metas de 2025.</summary>
-  </entry>
-  <entry>
-    <id>https://abrev.org/blog/logistica-reversa-de-embalagens.html</id>
-    <title type="text">Logística reversa de embalagens: o que vale hoje, por material</title>
-    <link rel="alternate" type="text/html" href="https://abrev.org/blog/logistica-reversa-de-embalagens.html"/>
-    <updated>2026-11-19T19:54:25-03:00</updated>
-    <summary type="text">Embalagem não entrou automática no artigo 33 da PNRS. O que vale hoje para papel, vidro e plástico, as metas do decreto de 2025 e quem reporta.</summary>
   </entry>
   <entry>
     <id>https://abrev.org/blog/logistica-reversa-no-ecommerce.html</id>

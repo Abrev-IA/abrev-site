@@ -10,21 +10,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compare public HTML
+      - name: Compare public HTML after deployment
         run: |
           python - <<'PY'
-          import urllib.request, pathlib, hashlib, time, difflib
-          for name in ['politica-de-trocas-e-devolucoes-modelo','logistica-reversa-de-medicamentos','logistica-reversa-na-era-do-comercio-agentico']:
-              path = 'blog/'+name+'.html'
-              local = pathlib.Path(path).read_text()
-              for suffix in ['', '?abrev_verify='+str(int(time.time()))]:
-                  req = urllib.request.Request('https://abrev.org/'+path+suffix,headers={'Cache-Control':'no-cache','User-Agent':'ABREV-publication-verifier'})
-                  with urllib.request.urlopen(req,timeout=30) as res:
-                      remote = res.read().decode('utf-8')
-                      print(name, suffix, res.status, res.url, {k:res.headers.get(k) for k in ['Server','Age','X-Cache','ETag','Last-Modified']})
-                  print('EXACT_MATCH', local==remote, 'local_sha256',hashlib.sha256(local.encode()).hexdigest(),'public_sha256',hashlib.sha256(remote.encode()).hexdigest())
-                  for marker in ['cinco dias úteis','495%','171%','tamanho inadequado (32%)','média ponderada']:
-                      print(marker, 'source',marker in local,'public',marker in remote)
-                  if local!=remote:
-                      print('similarity',difflib.SequenceMatcher(None,local.splitlines(),remote.splitlines(),autojunk=False).ratio())
+          import urllib.request, pathlib, hashlib, time
+          paths=['blog/da-devolucao-ao-encantamento.html','blog/logistica-reversa-de-embalagens.html','blog/logistica-reversa-de-eletroeletronicos.html','blog/index.html']
+          for attempt in range(20):
+              all_ok=True
+              for path in paths:
+                  local=pathlib.Path(path).read_bytes()
+                  try:
+                      req=urllib.request.Request('https://abrev.org/'+path+'?abrev_verify='+str(time.time_ns()),headers={'Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=20) as res:
+                          remote=res.read()
+                      ok=local.replace(b'\r\n',b'\n')==remote.replace(b'\r\n',b'\n')
+                      print(path,'EXACT_MATCH',ok,'source',hashlib.sha256(local).hexdigest(),'public',hashlib.sha256(remote).hexdigest(),flush=True)
+                      all_ok=all_ok and ok
+                  except Exception as e:
+                      print(path,str(e),flush=True)
+                      all_ok=False
+              if all_ok: break
+              time.sleep(30)
+          else: raise SystemExit('Public content differs')
           PY
