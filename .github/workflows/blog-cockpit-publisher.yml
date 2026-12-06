@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Publicar somente pacotes assinados após aprovação do Auditor
         env:
+          COCKPIT_BASE: ${{ vars.COCKPIT_BASE }}
           GITHUB_TOKEN: ${{ github.token }}
           PUBLISH_PUBLIC_KEY: "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAPqHdULHlfiw15NvYYll5GZMWzQzWi07umXP+i49XPuY=\n-----END PUBLIC KEY-----\n"
         run: node automation/blog/publish-queue.mjs
