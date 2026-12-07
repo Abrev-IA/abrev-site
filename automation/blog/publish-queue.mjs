@@ -1,7 +1,7 @@
 import {pathToFileURL} from 'node:url';
 import {createHash,verify} from 'node:crypto';
 import {parseArticle,articleSlug,insertBlogCard,decodeFile} from './blog-publisher.mjs';
-export const BASE='https://abrev-agentes.tiny-book-1851.chatgpt.site';
+export const BASE=(process.env.COCKPIT_BASE || 'https://abrev-cockpit.administradorabrev.workers.dev').replace(/\/+$/, '');
 export const REPO='Abrev-IA/abrev-site';
 const hash=x=>createHash('sha256').update(x).digest('hex');
 export function checkedEnvelope(envelope,key){
