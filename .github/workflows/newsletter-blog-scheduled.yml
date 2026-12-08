@@ -24,7 +24,7 @@ jobs:
           transport=0
           status=$(curl -sS --max-time 900 --output "$result" --write-out '%{http_code}' \
             -H "Authorization: Bearer $jwt" -H 'Content-Type: application/json' --data '{}' \
-            'https://abrev-agentes.tiny-book-1851.chatgpt.site/api/newsletter/calendar') || transport=$?
+            'https://abrev-cockpit.administradorabrev.workers.dev/api/newsletter/calendar') || transport=$?
           printf 'Calendário HTTP %s\n' "$status"
           if [ -s "$result" ]; then cat "$result"; printf '\n'; fi
           if [ "$transport" -ne 0 ]; then exit "$transport"; fi

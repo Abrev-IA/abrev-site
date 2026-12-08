@@ -1,4 +1,4 @@
-const base='https://abrev-agentes.tiny-book-1851.chatgpt.site';
+const base='https://abrev-cockpit.administradorabrev.workers.dev';
 const response=await fetch(base+'/api/blog/queue',{signal:AbortSignal.timeout(60000)});
 if(!response.ok)throw Error('Fila indisponível HTTP '+response.status);
 const {jobs}=await response.json();if(!Array.isArray(jobs)||jobs.length>10)throw Error('Fila inválida.');
