@@ -36,7 +36,7 @@
     `;
     document.head.appendChild(style);
     var launcher = document.createElement('button');
-    launcher.type = 'button'; launcher.className = 'hub-launcher'; launcher.textContent = '💬 Converse com a ABREV';
+    launcher.type = 'button'; launcher.className = 'hub-launcher'; launcher.textContent = 'Conversar com a ABREV';
     launcher.setAttribute('aria-haspopup', 'dialog');
     var centralLink = document.createElement('button');
     centralLink.type = 'button'; centralLink.className = 'hub-central-link'; centralLink.textContent = 'Central ABREV · Conteúdos, participação e privacidade';
@@ -48,7 +48,7 @@
       <header><small>CENTRAL ABREV</small><h2 id="hub-title">Vamos conectar a reversa?</h2><button class="hub-close" type="button" aria-label="Fechar janela">×</button></header>
       <nav class="hub-nav" aria-label="Opções da central">
         <button type="button" data-hub="conteudos" aria-pressed="true">Conteúdos</button>
-        <button type="button" data-hub="participar" aria-pressed="false">Participar</button>
+        <button type="button" data-hub="participar" aria-pressed="false">Programas ABREV</button>
         <button type="button" data-hub="atendimento" aria-pressed="false">Atendimento</button>
         <button type="button" data-hub="privacidade" aria-pressed="false">Privacidade</button>
       </nav>
@@ -66,11 +66,15 @@
         <a href="/blog/">Explorar artigos e estudos →</a>
       </section>
       <section class="hub-panel" data-panel="participar" aria-labelledby="hub-part-title" hidden>
-        <h3 id="hub-part-title">Como você quer participar?</h3><p>Escolha o caminho que combina com sua contribuição.</p>
+        <h3 id="hub-part-title">Como podemos ajudar?</h3>
+        <p><a href="/programas.html">Conhecer os Programas ABREV e seus benefícios</a></p>
         <div class="hub-options">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyY5uT-RLdvHpEahnG4NZ307dGou02DyFkAbjCyr5ijrSovA/viewform">Quero colaborar<small>Contribuir com projetos, pesquisas, estudos e eventos.</small></a>
-          <a href="mailto:adm@abrev.org?subject=Interesse%20em%20ser%20associado%20efetivo">Quero me associar<small>Falar com a ABREV sobre associação efetiva.</small></a>
-        </div><p class="hub-note">Os caminhos seguem os canais atuais da <a href="/colabore.html">página Colabore</a>.</p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyY5uT-RLdvHpEahnG4NZ307dGou02DyFkAbjCyr5ijrSovA/viewform">Quero ser associado</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyY5uT-RLdvHpEahnG4NZ307dGou02DyFkAbjCyr5ijrSovA/viewform">Quero ser mantenedor</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyY5uT-RLdvHpEahnG4NZ307dGou02DyFkAbjCyr5ijrSovA/viewform">Quero patrocinar estudos e projetos</a>
+          <button class="hub-primary" type="button" data-hub="conteudos">Receber conteúdos gratuitos</button>
+          <button class="hub-primary" type="button" data-hub="atendimento">Outros assuntos · Conversar com a ABREV</button>
+        </div>
       </section>
       <section class="hub-panel" data-panel="atendimento" aria-labelledby="hub-chat-title" hidden>
         <h3 id="hub-chat-title">Converse com a ABREV</h3><p>Tire dúvidas sobre a associação e as formas de participação.</p>
@@ -88,6 +92,7 @@
     document.body.append(launcher, dialog);
     var previousFocus, previousOverflow, chatRequested = false, chatReady = false;
     function select(panel) {
+      dialog.scrollTop = 0;
       dialog.querySelectorAll('[data-panel]').forEach(function (el) { el.hidden = el.dataset.panel !== panel; });
       dialog.querySelectorAll('[data-hub]').forEach(function (el) { el.setAttribute('aria-pressed', String(el.dataset.hub === panel)); });
     }
@@ -99,7 +104,7 @@
       if (!dialog.open) { previousFocus = document.activeElement; previousOverflow = document.body.style.overflow; dialog.showModal(); document.body.style.overflow = 'hidden'; }
       launcher.hidden = true;
     }
-    function close() { chatRequested = false; launcher.textContent = '💬 Converse com a ABREV'; dialog.close(); }
+    function close() { chatRequested = false; launcher.textContent = 'Conversar com a ABREV'; dialog.close(); }
     dialog.addEventListener('close', function () {
       if (dialog.open) return;
       document.body.style.overflow = previousOverflow || '';
@@ -108,7 +113,7 @@
     });
     dialog.querySelector('.hub-close').addEventListener('click', close);
     dialog.addEventListener('click', function (e) { if (e.target === dialog) { var rect = dialog.getBoundingClientRect(); if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) close(); } });
-    launcher.addEventListener('click', requestChat);
+    launcher.addEventListener('click', function () { open('participar'); });
     centralLink.addEventListener('click', function () { open('conteudos'); });
     dialog.querySelectorAll('[data-hub]').forEach(function (button) { button.addEventListener('click', function () { select(button.dataset.hub); }); });
     document.querySelectorAll('.openReport,[data-open-abrev]').forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); open(el.dataset.openAbrev || 'conteudos'); }); });
@@ -137,7 +142,7 @@
     // Tidio usa a própria janela de conversa, sem sobrepor outra janela ou botão.
     function startChat() {
       if (!chatReady || !chatRequested) return;
-      launcher.hidden = true; launcher.textContent = '💬 Converse com a ABREV';
+      launcher.hidden = true; launcher.textContent = 'Conversar com a ABREV';
       document.body.classList.add('abrev-chat-active'); dialog.close();
       window.tidioChatApi.show(); window.tidioChatApi.open();
       if (window.abrevAnalytics) window.abrevAnalytics.track('abrev_chat_open', {contact_method:'chat'});
@@ -153,7 +158,7 @@
     }
     document.addEventListener('tidioChat-ready', ready);
     function chatUnavailable(message) {
-      chatRequested = false; launcher.textContent = '💬 Converse com a ABREV';
+      chatRequested = false; launcher.textContent = 'Conversar com a ABREV';
       open('atendimento'); dialog.querySelector('#hub-chat-status').textContent = message;
     }
     function requestChat() {
